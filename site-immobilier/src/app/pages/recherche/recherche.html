@@ -1,0 +1,30 @@
+<div class="page-offres">
+    <div class="header">
+        <h2>Nos <span>Offres</span></h2>
+    </div>
+
+    <div class="conteneur-grille">
+        @for (offre of mesOffres(); track offre.id) {
+        <div class="carte-immobiliere">
+            <div class="zone-image">
+                <img [src]="offre.photoUrl" class="image" [alt]="offre.titre" />
+                <div class="etiquette-prix">{{ offre.prix }} €</div>
+            </div>
+            
+            <div class="zone-details">
+                <span class="ville-pref">{{ offre.ville }}</span>
+                <h3>{{ offre.titre }}</h3>
+                
+                <div class="caracteristiques">
+                    <div class="item">{{ offre.surface }} m²</div>
+                    <div class="item">{{ offre.nbPieces }} pces</div>
+                </div>
+
+                <div class="bouton">
+                    <button>VOIR LE BIEN</button>
+                </div>
+            </div>
+        </div>
+        }
+    </div>
+</div>

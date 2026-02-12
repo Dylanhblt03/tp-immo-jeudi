@@ -1,0 +1,114 @@
+.page-offres {
+    padding: 50px 20px;
+    background-color: #f9f9f9;
+}
+
+.header {
+    margin-top: 10%;
+    height: 300px;
+    text-align: center;
+    h2 {
+        font-size: 55px;
+        color: #333;
+        span { color: #f7931e; }
+    }
+}
+
+.conteneur-grille {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+    gap: 30px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.carte-immobiliere {
+    background-color: white;
+    border: 1px solid #eeeeee;
+    border-radius: 4px;
+    overflow: hidden;
+    transition: 0.3s;
+
+    &:hover {
+        box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+    }
+
+    .zone-image {
+        position: relative;
+        height: 240px;
+        img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .etiquette-prix {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            background-color: #f7931e;
+            color: white;
+            padding: 10px 20px;
+            font-size: 20px;
+            font-weight: bold;
+        }
+    }
+
+    .zone-details {
+        padding: 25px;
+
+        .ville-pref {
+            color: #f7931e;
+            font-size: 14px;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+
+        h3 {
+            font-size: 22px;
+            margin: 10px 0 20px 0;
+            color: #222;
+            height: 54px;
+            overflow: hidden;
+        }
+
+        .caracteristiques {
+            display: flex;
+            border-top: 1px solid #eeeeee;
+            padding: 15px 0;
+            margin-bottom: 10px;
+
+            .item {
+                margin-right: 30px;
+                font-size: 16px;
+                color: #666;
+            }
+        }
+    }
+}
+
+button {
+    width: 100%;
+    font-size: 18px;
+    font-weight: bold;
+    background-color: #f7931e;
+    color: white;
+    padding: 12px 28px;
+    border: none;
+    cursor: pointer;
+    transition: 0.2s;
+
+    &:hover {
+        background-color: #333;
+    }
+}
+
+@media (max-width: 768px) {
+    .header {
+        margin-top: 5%;
+        height: auto;
+        h2 { font-size: 28px; }
+    }
+    .conteneur-grille {
+        grid-template-columns: 1fr;
+    }
+}

@@ -1,0 +1,59 @@
+<div class="header">
+  <div class="container">
+    <h2 class="mb-5 text-white">Votre recherche de biens</h2>
+    <div class="row">
+      <div class="col-12 col-md-6 col-lg-4">
+        <div class="d-flex align-items-center justify-content-between">
+          <button type="button" class="rounded-4 btn"><strong>ACHETER</strong></button>
+          <button type="button" class="rounded-4 btn"><strong>LOUER</strong></button>
+          <button type="button" class="rounded-4 btn"><strong>ESTIMER</strong></button>
+        </div>
+      </div>
+    </div>
+
+    <form [formGroup]="formulaire">
+      <div class="type_bien my-4">
+        <div class="row g-3">
+          <div class="col-12 col-md-4">
+            <select class="form-select rounded-4 px-3 py-2 w-100" formControlName="type">
+              <option value="">Type de bien</option>
+              @for (type of mesTypes(); track type.id) {
+                <option [value]="type.libelle">{{ type.libelle }}</option>
+              }
+            </select>
+          </div>
+          <div class="col-12 col-md-4">
+            <select class="form-select rounded-4 px-3 py-2 w-100" formControlName="ville">
+              <option value="">Localisation</option>
+              @for (maVille of mesVilles(); track maVille.ville) {
+                <option [value]="maVille.ville">{{ maVille.ville }}</option>
+              }
+            </select>
+          </div>
+          <div class="col-12 col-md-4">
+            <select class="form-select rounded-4 px-3 py-2 w-100" formControlName="budget">
+              <option value="">Budget</option>
+              <option value="5000-10000">5k-10k €</option>
+              <option value="10000-15000">10k-15k €</option>
+              <option value="0-50000">< 50000 €</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="bouton">
+        <div class="row g-3">
+          <div class="col-6 col-md-auto">
+            <button
+              type="button"
+              (click)="submitRecherche()"
+              class="w-100 d-flex justify-content-between btn bg-black text-white rounded-4 px-3 py-2 align-items-center"
+            >
+              CHERCHER <img src="images/search.png" alt="chercher" class="ms-2" height="16" />
+            </button>
+          </div>
+        </div>
+      </div>
+    </form>
+  </div>
+</div>
